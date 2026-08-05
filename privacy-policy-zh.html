@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Orbit 隐私政策：了解 Orbit iOS VPN 如何收集、使用、保存和保护信息。">
+  <title>隐私政策 · Orbit</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #101014;
+      --recessed: #0a0a0e;
+      --ink: #f0f0fa;
+      --muted: #b4b4c2;
+      --subtle: #76767f;
+      --line: #232329;
+      --line-strong: rgba(240, 240, 250, .35);
+      --accent: #f0f0fa;
+      --accent-on: #000000;
+      --success: #16a34a;
+      --warn: #eab308;
+      --danger: #dc2626;
+      --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-display: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --radius: 8px;
+      --pill: 999px;
+      --max: 1180px;
+      --reading: 760px;
+      --ease: cubic-bezier(.2, 0, 0, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(1px 1px at 15% 18%, rgba(240,240,250,.52), transparent),
+        radial-gradient(1px 1px at 76% 12%, rgba(240,240,250,.42), transparent),
+        radial-gradient(1.4px 1.4px at 42% 58%, rgba(240,240,250,.34), transparent),
+        radial-gradient(1px 1px at 88% 44%, rgba(240,240,250,.30), transparent),
+        radial-gradient(1px 1px at 8% 82%, rgba(240,240,250,.32), transparent),
+        radial-gradient(850px 600px at 50% 110%, rgba(240,240,250,.10), transparent 72%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--subtle); }
+    a:hover { text-decoration-color: var(--ink); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: fixed; left: 16px; top: 12px; z-index: 50; transform: translateY(-160%);
+      padding: 10px 16px; border-radius: var(--pill); background: var(--ink); color: var(--bg);
+      font-weight: 700; text-decoration: none; transition: transform 180ms var(--ease);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .progress {
+      position: fixed; z-index: 40; inset: 0 0 auto; height: 2px;
+      background: var(--accent); transform-origin: left center; transform: scaleX(0);
+    }
+    .site-header {
+      width: min(var(--max), calc(100% - 48px)); margin: 0 auto;
+      min-height: 88px; display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+    .brand-mark { width: 32px; height: 32px; flex: 0 0 auto; }
+    .brand-name { font-family: var(--font-display); font-size: 18px; font-weight: 800; letter-spacing: .20em; }
+    .brand-meta { margin-left: 4px; color: var(--subtle); font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .legal-nav { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .legal-nav a, .action-button {
+      display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 7px;
+      padding: 8px 12px; border: 1px solid transparent; border-radius: var(--pill);
+      color: var(--muted); font-family: var(--font-mono); font-size: 11px; letter-spacing: .10em;
+      text-transform: uppercase; text-decoration: none; transition: color 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
+    }
+    .legal-nav a:hover, .legal-nav a[aria-current="page"], .action-button:hover { color: var(--ink); border-color: var(--line-strong); background: rgba(240,240,250,.06); }
+    .legal-nav .language { color: var(--ink); border-color: var(--line); }
+    .action-button { cursor: pointer; background: transparent; }
+    .action-button svg { width: 15px; height: 15px; }
+    .shell { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .hero { padding: clamp(64px, 10vw, 136px) 0 72px; border-bottom: 1px solid var(--line); }
+    .kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; color: var(--muted); font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    .kicker::before { content: ""; width: 28px; height: 1px; background: var(--ink); }
+    h1, h2, h3 { color: var(--ink); font-family: var(--font-display); }
+    h1 { max-width: 900px; margin: 0; font-size: clamp(44px, 8vw, 92px); font-weight: 800; letter-spacing: -.055em; line-height: .98; }
+    .hero-lede { max-width: 720px; margin: 28px 0 0; color: var(--muted); font-size: clamp(18px, 2.2vw, 22px); line-height: 1.62; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; color: var(--subtle); font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; }
+    .meta-row span { display: inline-flex; align-items: center; gap: 8px; }
+    .meta-row span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+    .meta-row .status::before { background: var(--success); box-shadow: 0 0 10px rgba(22,163,74,.65); }
+    .signal-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+    .signal { display: inline-flex; align-items: center; min-height: 30px; padding: 5px 10px; border: 1px solid var(--line); border-radius: var(--pill); color: var(--muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: .10em; text-transform: uppercase; }
+    .layout { display: grid; grid-template-columns: 210px minmax(0, var(--reading)); gap: clamp(48px, 8vw, 110px); justify-content: center; padding: 70px 0 100px; }
+    .toc { position: sticky; top: 28px; align-self: start; }
+    .toc-label, .mobile-toc summary { color: var(--subtle); font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .toc-label { margin-bottom: 16px; }
+    .toc ol { display: grid; gap: 2px; padding: 0; margin: 0; list-style: none; counter-reset: toc; }
+    .toc li { counter-increment: toc; }
+    .toc a { display: grid; grid-template-columns: 25px 1fr; gap: 8px; padding: 8px 10px; border-left: 1px solid var(--line); color: var(--subtle); font-size: 12px; line-height: 1.45; text-decoration: none; transition: color 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease); }
+    .toc a::before { content: counter(toc, decimal-leading-zero); color: var(--subtle); font-family: var(--font-mono); font-size: 10px; }
+    .toc a:hover { border-color: var(--ink); background: rgba(240,240,250,.04); color: var(--ink); }
+    .mobile-toc { display: none; margin-bottom: 44px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(16,16,20,.82); }
+    .mobile-toc summary { min-height: 48px; padding: 14px 16px; cursor: pointer; list-style: none; }
+    .mobile-toc summary::-webkit-details-marker { display: none; }
+    .mobile-toc summary::after { content: "+"; float: right; color: var(--ink); font-size: 16px; line-height: 1; }
+    .mobile-toc[open] summary::after { content: "–"; }
+    .mobile-toc .toc { position: static; padding: 0 16px 16px; }
+    .reading-column { min-width: 0; }
+    .intro-callout, .callout { padding: 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: 0 var(--radius) var(--radius) 0; background: rgba(16,16,20,.82); }
+    .intro-callout { margin-bottom: 68px; border-left-color: var(--success); }
+    .callout.warning { border-left-color: var(--warn); }
+    .callout strong, .intro-callout strong { display: block; margin-bottom: 6px; color: var(--ink); font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    .intro-callout p, .callout p { margin: 0; color: var(--muted); }
+    .legal-section { scroll-margin-top: 30px; margin: 0 0 72px; }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+    .section-index { color: var(--subtle); font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; }
+    h2 { margin: 0; font-size: clamp(25px, 3.2vw, 34px); font-weight: 750; letter-spacing: -.035em; line-height: 1.18; }
+    h3 { margin: 28px 0 8px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; }
+    p { margin: 0 0 18px; color: var(--muted); }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); font-weight: 700; }
+    .legal-list { display: grid; gap: 10px; padding-left: 22px; margin: 16px 0 0; color: var(--muted); }
+    .legal-list li { padding-left: 4px; }
+    .legal-list li::marker { color: var(--ink); }
+    .data-table-wrap { margin: 22px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+    .data-table { width: 100%; min-width: 620px; border-collapse: collapse; background: rgba(16,16,20,.72); }
+    .data-table th, .data-table td { padding: 15px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .data-table tr:last-child th, .data-table tr:last-child td { border-bottom: 0; }
+    .data-table th { width: 25%; color: var(--ink); font-size: 13px; font-weight: 700; }
+    .data-table td { color: var(--muted); font-size: 14px; line-height: 1.62; }
+    .data-table thead th { color: var(--subtle); font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+    .mini-label { margin: 22px 0 10px; color: var(--subtle); font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    .link-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .link-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 13px; border: 1px solid var(--line); border-radius: var(--pill); color: var(--ink); font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-decoration: none; transition: border-color 180ms var(--ease), background 180ms var(--ease); }
+    .link-chip:hover { border-color: var(--line-strong); background: rgba(240,240,250,.06); }
+    .end-mark { display: flex; align-items: center; gap: 12px; margin-top: 84px; color: var(--subtle); font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .end-mark::before { content: ""; width: 42px; height: 1px; background: var(--line-strong); }
+    .site-footer { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; padding: 22px 0 42px; border-top: 1px solid var(--line); color: var(--subtle); font-family: var(--font-mono); font-size: 10px; letter-spacing: .05em; line-height: 1.7; }
+    .site-footer .footer-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+    .site-footer p { max-width: 640px; margin: 0; color: var(--subtle); font: inherit; }
+    .top-button { position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; background: rgba(16,16,20,.92); color: var(--ink); cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 180ms var(--ease), transform 180ms var(--ease), background 180ms var(--ease); }
+    .top-button.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .top-button:hover { background: rgba(240,240,250,.12); }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: minmax(0, var(--reading)); }
+      .toc { display: none; }
+      .mobile-toc { display: block; }
+    }
+    @media (max-width: 620px) {
+      body { font-size: 16px; background-attachment: scroll; }
+      .site-header, .shell, .site-footer { width: min(100% - 32px, var(--max)); }
+      .site-header { min-height: 76px; align-items: flex-start; padding: 18px 0; }
+      .brand-meta { display: none; }
+      .legal-nav { gap: 2px; }
+      .legal-nav a, .action-button { min-height: 36px; padding: 7px 8px; font-size: 10px; letter-spacing: .06em; }
+      .legal-nav .print { display: none; }
+      .hero { padding: 58px 0 54px; }
+      h1 { font-size: clamp(43px, 15vw, 72px); }
+      .hero-lede { margin-top: 22px; font-size: 17px; }
+      .meta-row { display: grid; gap: 10px; margin-top: 26px; }
+      .signal-strip { margin-top: 24px; }
+      .layout { padding: 44px 0 70px; }
+      .legal-section { margin-bottom: 58px; }
+      h2 { font-size: 27px; }
+      .section-head { gap: 10px; }
+      .intro-callout, .callout { padding: 16px; }
+      .site-footer .footer-grid { display: grid; gap: 16px; }
+      .top-button { right: 16px; bottom: 16px; }
+    }
+    @media print {
+      :root { --bg: #fff; --surface: #fff; --ink: #111; --muted: #333; --subtle: #666; --line: #d8d8d8; --line-strong: #999; }
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .progress, .site-header, .toc, .mobile-toc, .top-button, .link-row, .skip-link { display: none !important; }
+      .shell, .site-footer { width: 100%; }
+      .hero { padding: 24px 0 28px; }
+      .layout { display: block; padding: 30px 0; }
+      .legal-section { break-inside: avoid; margin-bottom: 34px; }
+      p, .legal-list, .data-table td { color: #333; }
+      .intro-callout, .callout, .data-table-wrap { background: #fff; border-color: #bbb; }
+      .data-table { min-width: 0; background: #fff; }
+      .site-footer { color: #666; }
+      a { color: #111; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, html { scroll-behavior: auto !important; transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 发布前请由运营主体确认主体名称、留存期限及适用法律。 -->
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="https://rayqi.app" aria-label="Orbit 首页">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="9.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".95"/>
+        <ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".7" transform="rotate(-24 20 20)"/>
+        <circle cx="33.2" cy="12.1" r="2.1" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">ORBIT</span>
+      <span class="brand-meta">Legal / iOS VPN</span>
+    </a>
+    <nav class="legal-nav" aria-label="法律文档">
+      <a href="privacy-policy-zh.html" aria-current="page">隐私</a>
+      <a href="terms-of-use-zh.html">条款</a>
+      <a class="language" href="privacy-policy-en.html">EN</a>
+      <button class="action-button print" type="button" data-print aria-label="打印本页" title="打印本页">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></svg>
+        <span class="sr-only">打印本页</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="content" class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="kicker">ORBIT / PRIVACY POLICY</div>
+      <h1 id="page-title">隐私政策</h1>
+      <div class="meta-row" aria-label="文档信息">
+        <span class="status">当前版本</span>
+        <span>最后更新：2026 年 8 月 5 日</span>
+        <span>生效：以你开始使用服务之日为准</span>
+      </div>
+      <div class="signal-strip" aria-label="隐私摘要">
+        <span class="signal">本地加密</span>
+        <span class="signal">无广告画像</span>
+        <span class="signal">不出售个人信息</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="toc" aria-label="本页目录">
+        <div class="toc-label">On this page</div>
+        <ol>
+          <li><a href="#scope">适用范围</a></li>
+          <li><a href="#data">收集的信息</a></li>
+          <li><a href="#use">使用方式</a></li>
+          <li><a href="#sharing">共享与第三方</a></li>
+          <li><a href="#retention">保存与删除</a></li>
+          <li><a href="#security">安全与更新</a></li>
+        </ol>
+      </aside>
+
+      <article class="reading-column">
+        <details class="mobile-toc">
+          <summary>本页目录</summary>
+          <nav class="toc" aria-label="本页目录（移动端）">
+            <ol>
+              <li><a href="#scope">适用范围</a></li>
+              <li><a href="#data">收集的信息</a></li>
+              <li><a href="#use">使用方式</a></li>
+              <li><a href="#sharing">共享与第三方</a></li>
+              <li><a href="#retention">保存与删除</a></li>
+              <li><a href="#security">安全与更新</a></li>
+            </ol>
+          </nav>
+        </details>
+
+        <div class="intro-callout">
+          <strong>一句话摘要 / Short version</strong>
+          <p>Orbit 需要少量设备、节点和订阅信息来提供 VPN 服务；连接记录与偏好主要保存在本机。Orbit 不读取或保存你的网页内容、DNS 查询内容或 VPN 流量载荷，但你访问的网络、Apple、节点和 DNS 服务可能各自按照其政策处理信息。</p>
+        </div>
+
+        <section id="scope" class="legal-section">
+          <div class="section-head"><span class="section-index">01</span><h2>适用范围</h2></div>
+          <p>本政策适用于 Orbit iOS 应用、其 Packet Tunnel 网络扩展以及由 Orbit 运营的控制面接口（合称“服务”）。它说明我们收集哪些信息、为何使用、与谁共享、保存多久，以及服务的相关边界。</p>
+          <p>本政策不代替 Apple、你选择的中继节点、DNS 解析器或其他第三方服务自己的隐私政策。若你通过第三方网站或外部链接离开 Orbit，请阅读相应服务的条款。</p>
+        </section>
+
+        <section id="data" class="legal-section">
+          <div class="section-head"><span class="section-index">02</span><h2>我们收集的信息</h2></div>
+          <p>我们只在提供、保护、计费或改进服务所需的范围内处理信息。下面按来源列出当前应用版本的主要数据类型。</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">Orbit 收集的信息、用途与保存位置</caption>
+              <thead><tr><th scope="col">类别</th><th scope="col">具体内容与用途</th><th scope="col">主要位置</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">设备与应用环境</th><td>语言、地区、系统版本、设备型号签名、App 版本、App Store 商店地区。用于兼容性、节点策略、语言和购买交付。</td><td>服务端请求环境</td></tr>
+                <tr><th scope="row">节点与连接配置</th><td>节点区域、节点名称、节点地址/端口、延迟探测参数，以及你选择的 DNS、路由、双重跳板、断线保护等配置。用于返回节点目录、组装隧道和处理连接请求。</td><td>本机与控制面</td></tr>
+                <tr><th scope="row">订阅与购买</th><td>产品标识、StoreKit 交易标识、购买环境、订阅状态和到期时间。用于向 Apple 发起购买、向服务端验证交易并交付 ORBIT PILOT 权益。</td><td>Apple 与控制面</td></tr>
+                <tr><th scope="row">本机记录</th><td>隐私同意状态、选择的节点、收藏/最近使用、连接次数、连接时长、连接/断开时间线和偏好设置，用于恢复体验并展示统计。连接时间线不保存节点 IP。</td><td>你的设备</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>我们不会以此服务为目的收集什么</h3>
+          <ul class="legal-list">
+            <li>网页内容、消息内容、文件内容或 VPN 流量载荷；</li>
+            <li>你访问过的完整网站历史、目的地址清单或 DNS 查询历史；</li>
+            <li>用于广告画像、跨应用跟踪或出售给数据经纪商的个人信息。</li>
+          </ul>
+          <div class="callout warning" style="margin-top:22px">
+            <strong>边界说明</strong>
+            <p>“不主动收集”不等于互联网中不存在网络元数据。你的互联网服务提供商、Apple、所选中继节点、DNS 解析器或网站运营者，可能根据各自服务的运行方式和法律义务看到或记录部分连接信息。</p>
+          </div>
+        </section>
+
+        <section id="use" class="legal-section">
+          <div class="section-head"><span class="section-index">03</span><h2>我们如何使用信息</h2></div>
+          <ul class="legal-list">
+            <li>组装、启动、切换和停止 iOS VPN 隧道，并提供节点延迟等功能；</li>
+            <li>验证 App Store 交易，交付、恢复或终止订阅权益；</li>
+            <li>防止滥用、排查故障、维护服务安全，以及履行适用法律义务；</li>
+            <li>在你主动请求支持时，使用你提供的必要信息处理问题。</li>
+          </ul>
+          <p style="margin-top:18px">当前版本未设计广告 SDK、行为分析 SDK 或第三方跟踪 SDK。若未来增加新的处理目的，我们会更新本政策并在适用法律要求时重新取得同意。</p>
+        </section>
+
+        <section id="sharing" class="legal-section">
+          <div class="section-head"><span class="section-index">04</span><h2>共享、处理者与第三方</h2></div>
+          <p>我们不会出售你的个人信息，也不会为了广告画像共享你的信息。为交付服务，我们可能在必要范围内向以下对象提供或让其处理信息：</p>
+          <ul class="legal-list">
+            <li><strong>Orbit 控制面与基础设施提供商：</strong>处理设备环境、节点目录、延迟检查、订阅验证和服务请求；</li>
+            <li><strong>Apple / App Store / StoreKit：</strong>处理付款、商店账户、交易和订阅管理。Orbit 不接收你的完整付款卡号；退款和商店账单由 Apple 按其规则处理；</li>
+            <li><strong>中继节点与 DNS 服务：</strong>承载你选择的加密连接或解析请求。它们不是 Orbit 的流量内容存储库，具体可见性和留存取决于相应服务；</li>
+            <li><strong>执法、司法或监管机构：</strong>仅在法律要求、保护用户/公众安全或维护合法权利所必要时共享。</li>
+          </ul>
+          <p>控制面业务请求会在应用层进行加密封装和签名，并通过系统网络栈传输；任何传输方式都不能保证绝对安全。服务商可能位于你所在国家/地区之外，跨境处理会遵循适用法律要求。</p>
+        </section>
+
+        <section id="retention" class="legal-section">
+          <div class="section-head"><span class="section-index">05</span><h2>保存、删除与撤回</h2></div>
+          <p><strong>本机数据：</strong>偏好、连接统计、最近节点、收藏、连接时间线和同意状态会留在设备本地，直到你在应用内清除相应记录或数据被更新/删除。</p>
+          <p><strong>服务端数据：</strong>订阅验证结果和必要的服务记录会在提供服务、处理争议、防止滥用或履行法律义务所需期间保存。具体期限取决于数据类型、技术需要和适用法律；达到目的后会删除、匿名化或安全隔离。</p>
+          <p>你可以停止使用服务，并在应用内关闭或清除可用记录。法律要求保留的记录不会因停止使用立即删除。</p>
+        </section>
+
+        <section id="security" class="legal-section">
+          <div class="section-head"><span class="section-index">06</span><h2>安全、儿童与政策更新</h2></div>
+          <h3>安全措施</h3>
+          <p>我们使用应用层加密封装、签名、访问控制和最小化数据设计保护服务请求；本地数据由 iOS 应用容器管理。没有任何软件、网络或存储系统能够保证绝对安全，因此请及时更新系统和应用。</p>
+          <h3>儿童隐私</h3>
+          <p>Orbit 不是面向儿童设计的服务。若你未达到所在地法律规定的独立同意年龄，请在父母或监护人同意和指导下使用；如果我们获知在未取得必要同意的情况下收集了儿童信息，会按适用法律处理。</p>
+          <h3>更新</h3>
+          <p>我们可能因功能、服务商或法律变化更新本政策。更新后的版本会在本页面和应用内入口发布，并在适用法律要求时重新请求你的确认。继续使用服务表示你已阅读更新内容，但不会替代法律要求的明确同意。</p>
+        </section>
+
+        <div class="end-mark">End of document / Orbit</div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <p>Orbit · iOS VPN Client<br>本页面为服务隐私政策页面，不构成对第三方网络服务政策的替代。</p>
+      <a href="#content">返回顶部 ↑</a>
+    </div>
+  </footer>
+  <button class="top-button" type="button" data-top aria-label="返回顶部" title="返回顶部">↑</button>
+
+  <script>
+    (() => {
+      const progress = document.querySelector('.progress');
+      const topButton = document.querySelector('[data-top]');
+      const update = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+        if (progress) progress.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
+        if (topButton) topButton.classList.toggle('is-visible', window.scrollY > 420);
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+      document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+      topButton?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+  </script>
+</body>
+</html>
